@@ -8,7 +8,7 @@ Route::get('/', function () {
     return redirect()->route('users.index');
 });
 
-Route::prefix('users')->name('users.')->group(function () {
+Route::prefix('users')->name('users.')->group(function() {
     Route::get('/', [UserController::class, 'index'])->name('index');
     Route::get('/create', [UserController::class, 'create'])->name('create');
     Route::post('/', [UserController::class, 'store'])->name('store');
@@ -17,7 +17,14 @@ Route::prefix('users')->name('users.')->group(function () {
     Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
 });
 
-Route::get('/blogs', [BlogController::class, 'index'])->name('blogs.index');
-Route::get('/blogs/create', [BlogController::class, 'create'])->name('blogs.create');
+Route::prefix('blogs')->name('blogs.')->group(function(){
+    Route::get('/', [BlogController::class, 'index'])->name('index');
+    Route::get('/create', [BlogController::class, 'create'])->name('create');
+    Route::post('/', [BlogController::class, 'store'])->name('store');
+    Route::get('/{user}/edit', [BlogController::class, 'edit'])->name('edit');
+    Route::put('/{user}', [BlogController::class, 'update'])->name('update');
+    Route::delete('/{user}', [BlogController::class, 'destroy'])->name('destroy');
+    Route::get('/{blog}', [BlogController::class, 'show'])->name('show');
+});
 
 Route::view('/trash', 'Pages.trashpage')->name('trash.index');

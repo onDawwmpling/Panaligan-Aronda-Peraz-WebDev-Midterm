@@ -10,7 +10,6 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->foreignId('status_id')->nullable()->after('email')->constrained('statuses')->nullOnDelete();
-            $table->string('password')->nullable()->change();
             $table->softDeletes();
         });
     }

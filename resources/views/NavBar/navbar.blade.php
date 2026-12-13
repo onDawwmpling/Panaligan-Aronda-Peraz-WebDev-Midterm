@@ -2,14 +2,14 @@
     <div class="container-fluid flex-wrap gap-2">
         <a class="navbar-brand" href="{{ route('users.index') }}">
             <img src="{{ asset('image/frog.png') }}" alt="" width="30" height="24" class="rounded-3 d-inline-block align-text-top">
-            Memeable Thoughts
+            Memeable Blogs
         </a>
         <ul class="navbar-nav ms-auto flex-row flex-wrap gap-1 mb-0">
             <li class="nav-item">
                 <a class="nav-link px-3 {{ request()->routeIs('users.*') ? 'active nav-link-current'  : '' }}" href="{{ route('users.index') }}"> Users</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link px-3 {{ request()->routeIs('blogs.index') ? 'active nav-link-current' : '' }}" href="{{ route('blogs.index') }}"> Blogs</a>
+                <a class="nav-link px-3 {{ request()->routeIs('blogs.*') ? 'active nav-link-current' : '' }}" href="{{ route('blogs.index') }}"> Blogs</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link px-3 {{ request()->routeIs('blogs.create') ? 'active nav-link-current' : '' }}" href="{{ route('blogs.create') }}"> New blog</a>

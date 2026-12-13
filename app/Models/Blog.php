@@ -4,10 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Blog extends Model
 {
-    protected $fillable = ['user_id', 'title', 'description', 'body'];
+    use SoftDeletes;
+
+    protected $fillable = ['user_id', 'title', 'description', 'category', 'body'];
 
     public function user(): BelongsTo
     {

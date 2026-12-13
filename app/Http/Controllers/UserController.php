@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Status;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class UserController extends Controller
@@ -57,7 +56,6 @@ class UserController extends Controller
             'name' => $validated['name'],
             'email' => $validated['email'],
             'status_id' => $validated['status_id'] ?? null,
-            'password' => Str::random(16),
         ]);
 
         return redirect()->route('users.index')->with('success', 'User saved');
