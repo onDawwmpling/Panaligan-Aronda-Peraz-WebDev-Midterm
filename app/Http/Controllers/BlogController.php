@@ -10,10 +10,18 @@ use Illuminate\Support\Facades\DB;
 
 class BlogController extends Controller
 {
+    private const TAGS = [
+        1 => '#sadge',
+        2 => "#laugh'ed",
+        3 => '#slay',
+        4 => '#whut',
+    ];
+
     public function index(Request $request)
     {
         $users = User::orderBy('name')->get();
         $categories = ['Lifestyle', 'Programming', 'Tips', 'IRL'];
+        $tags = self::TAGS;
         $query = Blog::with('user');
 
         if ($request->filled('q')) {
@@ -29,21 +37,22 @@ class BlogController extends Controller
             $query->where('category', $request->input('category'));
         }
 
+        if ($request->filled('tag') && array_key_exists((int) $request->input('tag'), self::TAGS)) {
+            $query->whereIn('id', DB::table('blog_tag')
+                ->select('blog_id')
+                ->where('tag_id', (int) $request->input('tag')));
+        }
+
         $blogs = $query->latest()->paginate(9)->withQueryString();
 
-        return view('Pages.blogspage', compact('blogs', 'users', 'categories'));
+        return view('Pages.blogspage', compact('blogs', 'users', 'categories', 'tags'));
     }
 
     public function create()
     {
         $users = User::orderBy('name')->get();
         $categories = ['Lifestyle', 'Programming', 'Tips', 'IRL'];
-        $tags = [
-            1 => '#sadge',
-            2 => "#laugh'ed",
-            3 => '#slay',
-            4 => '#whut',
-        ];
+        $tags = self::TAGS;
 
         return view('Pages.createpage', compact('users', 'categories', 'tags'));
     }
@@ -53,12 +62,7 @@ class BlogController extends Controller
         $users = User::orderBy('name')->get();
         $blog = $user;
         $categories = ['Lifestyle', 'Programming', 'Tips', 'IRL'];
-        $tags = [
-            1 => '#sadge',
-            2 => "#laugh'ed",
-            3 => '#slay',
-            4 => '#whut',
-        ];
+        $tags = self::TAGS;
         $selectedTags = DB::table('blog_tag')
             ->where('blog_id', $blog->id)
             ->pluck('tag_id')
@@ -70,24 +74,19 @@ class BlogController extends Controller
 
     public function show(Blog $blog)
     {
-        $tagNames = [
-            1 => '#sadge',
-            2 => "#laugh'ed",
-            3 => '#slay',
-            4 => '#whut',
-        ];
+        $blog->load(['user', 'comments.user']);
         $tagIds = DB::table('blog_tag')
             ->where('blog_id', $blog->id)
             ->pluck('tag_id')
             ->map(fn ($tagId) => (int) $tagId)
             ->all();
         $selectedTags = collect($tagIds)
-            ->map(fn ($tagId) => $tagNames[$tagId] ?? null)
-            ->filter()
-            ->values()
+            ->filter(fn ($tagId) => isset(self::TAGS[$tagId]))
+            ->mapWithKeys(fn ($tagId) => [$tagId => self::TAGS[$tagId]])
             ->all();
+        $users = User::orderBy('name')->get();
 
-        return view('Pages.blogdetailpage', compact('blog', 'selectedTags'));
+        return view('Pages.blogdetailpage', compact('blog', 'selectedTags', 'users'));
     }
 
     public function store(BlogRequest $request)

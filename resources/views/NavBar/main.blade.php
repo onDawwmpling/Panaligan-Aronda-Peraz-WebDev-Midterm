@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title')</title>
-    <link rel="icon" type="image/png" href="{{ asset('image/frog.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     <style>
     .glass-navbar {
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: #6a4ebfcf;
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
     border: 1px solid rgba(255, 255, 255, 0.15);
@@ -43,7 +43,7 @@
 
     .btn.glass-button {
         color: #fff;
-        background: rgba(0, 0, 0, 0.5);
+        background: #888df0;
         border: 1px solid rgba(255, 255, 255, 0.25);
         border-radius: 0.85rem;
         backdrop-filter: blur(10px);
@@ -56,14 +56,14 @@
 
     .btn.glass-button:hover {
         color: #fff;
-        background: rgba(0, 0, 0, 0.65);
+        background: #5c63e8;
         border-color: rgba(255, 255, 255, 0.4);
         transform: translateY(-2px);
     }
 
     </style>
 </head>
-<body style="font-family:'Courier New', Courier, monospace">
+<body style="font-family:'Inter', sans-serif;">
     @include('NavBar.navbar')
     <div class="container-fluid px-5 pt-5 mt-5">
         @yield('content')

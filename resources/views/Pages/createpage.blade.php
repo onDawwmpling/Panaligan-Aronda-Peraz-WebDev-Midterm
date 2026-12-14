@@ -12,7 +12,7 @@
     </style>
 
     <div class="container">
-        <h1 class="fw-bold">{{ $isEdit ? 'Edit blog' : 'Create a new blog' }}</h1>
+        <h1 class="fw-bold">{{ $isEdit ? 'Edit blog' : 'Create a New Blog' }}</h1>
         <form action="{{ $isEdit ? route('blogs.update', $blog) : route('blogs.store') }}" method="POST" class="row">
             @csrf
             @if ($isEdit)

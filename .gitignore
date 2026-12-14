@@ -15,6 +15,7 @@
 /auth.json
 /node_modules
 /public/build
+/database/webdev_blog-2026-12-13_215215-dump.sql
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage

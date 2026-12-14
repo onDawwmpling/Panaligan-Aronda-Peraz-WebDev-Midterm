@@ -60,7 +60,7 @@
                         <th scope="col" style="width: 32%;">Email</th>
                         <th scope="col" style="width: 14%;">Status</th>
                         <th scope="col" style="width: 14%;">Blogs</th>
-                        <th scope="col" class="text-end" style="width: 16%;">Actions</th>
+                        <th scope="col" class="text-end" style="width: 16%;">  </th>
                     </tr>
                 </thead>
                 <tbody>

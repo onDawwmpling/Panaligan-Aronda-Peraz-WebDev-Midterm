@@ -15,7 +15,7 @@
         @endif
 
         <form action="{{ route('blogs.index') }}" method="GET" class="row g-2 align-items-center mb-4">
-            <div class="col-sm-12 col-md-5 col-lg-5">
+            <div class="col-sm-12 col-md-4 col-lg-4">
                 <div class="input-group">
                     <span class="input-group-text bg-white">
                         <i class="bi bi-search text-muted"></i>
@@ -29,7 +29,7 @@
                     >
                 </div>
             </div>
-            <div class="col-sm-12 col-md-2 col-lg-3">
+            <div class="col-sm-12 col-md-2 col-lg-2">
                 <select class="form-select" name="user_id">
                     <option value="">All authors</option>
                     @foreach ($users as $user)
@@ -39,7 +39,7 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-sm-12 col-md-2 col-lg-3">
+            <div class="col-sm-12 col-md-2 col-lg-2">
                 <select class="form-select" name="category">
                     <option value="">All categories</option>
                     @foreach ($categories as $category)
@@ -49,7 +49,17 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-sm-12 col-md-12 col-lg-1 d-flex align-items-center gap-2">
+            <div class="col-sm-12 col-md-2 col-lg-2">
+                <select class="form-select" name="tag">
+                    <option value="">All tags</option>
+                    @foreach ($tags as $tagId => $tagName)
+                        <option value="{{ $tagId }}" @selected(request('tag') == $tagId)>
+                            {{ $tagName }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-sm-12 col-md-2 col-lg-2 d-flex align-items-center gap-2">
                 <button type="submit" class="btn glass-button flex-grow-1">Filter</button>
             </div>
         </form>

@@ -1,0 +1,6 @@
+.table-custom-bg {
+    /* Using !important to force the override */
+    background-color: #fff5e4 !important;
+    --bs-table-bg: #fff5e4 !important;
+    --bs-table-color: #333 !important; /* Example text color */
+}
