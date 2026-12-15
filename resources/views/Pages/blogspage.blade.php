@@ -121,7 +121,7 @@
 
         <div class="d-flex justify-content-between align-items-center mt-3">
             <small class="text-muted">{{ $blogs->total() }} {{ \Illuminate\Support\Str::plural('blog', $blogs->total()) }}</small>
-            <div>{{ $blogs->links() }}</div>
+            <div class="flex-grow-1 ms-3">{{ $blogs->links('pagination::bootstrap-5') }}</div>
         </div>
 
         <x-delete-modal />

@@ -43,7 +43,7 @@ class BlogController extends Controller
                 ->where('tag_id', (int) $request->input('tag')));
         }
 
-        $blogs = $query->latest()->paginate(9)->withQueryString();
+        $blogs = $query->latest()->paginate(6)->withQueryString();
 
         return view('Pages.blogspage', compact('blogs', 'users', 'categories', 'tags'));
     }

@@ -104,7 +104,7 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                        <button type="submit" class="btn btn-dark">Post comment</button>
+                        <button type="submit" class="btn" style="background-color: #888df0; color: white;">Post comment</button>
                     </form>
                 </section>
             </div>
